@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom title bar to look like a native app -->
+    <div class="titlebar">
+        <div class="titlebar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#grad1)"/>
+                <path d="M2 17L12 22L22 17" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="url(#grad3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                    <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="12">
+                        <stop offset="0%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#a855f7"/>
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="2" y1="17" x2="22" y2="22">
+                        <stop offset="0%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#a855f7"/>
+                    </linearGradient>
+                    <linearGradient id="grad3" x1="2" y1="12" x2="22" y2="17">
+                        <stop offset="0%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#a855f7"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <span class="titlebar-text">My Application</span>
+    </div>
+
+    <!-- Main content area -->
+    <div class="app-container">
+        <!-- Floating particles background -->
+        <div class="particles" id="particles"></div>
+
+        <!-- Hero section -->
+        <div class="hero">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Desktop Application
+            </div>
+            <h1 class="hero-title">
+                Hello, <span class="gradient-text">World!</span>
+            </h1>
+            <p class="hero-subtitle">
+                Welcome to your beautiful native application. Built with elegance, designed with purpose.
+            </p>
+
+            <!-- Stats cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="stat1">0</div>
+                    <div class="stat-label">Performance Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎨</div>
+                    <div class="stat-value" id="stat2">0</div>
+                    <div class="stat-label">Design Elements</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-value" id="stat3">0</div>
+                    <div class="stat-label">Features Ready</div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showNotification('Welcome! 🎉', 'Your application is running perfectly.')">
+                    <span class="btn-icon">▶</span>
+                    Get Started
+                </button>
+                <button class="btn btn-secondary" onclick="showNotification('Info ℹ️', 'Version 1.0.0 — Built with Python & Love')">
+                    <span class="btn-icon">ℹ</span>
+                    About
+                </button>
+            </div>
+        </div>
+
+        <!-- Feature cards -->
+        <div class="features-section">
+            <h2 class="section-title">Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">🖥️</div>
+                    </div>
+                    <h3>Native Experience</h3>
+                    <p>Feels like a real desktop application with seamless performance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">🔒</div>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Everything runs locally on your machine. No data leaves your device.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">⚙️</div>
+                    </div>
+                    <h3>Customizable</h3>
+                    <p>Easily extend and modify to suit your unique needs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification toast -->
+        <div class="notification" id="notification">
+            <div class="notification-header">
+                <span class="notification-title" id="notif-title"></span>
+                <button class="notification-close" onclick="hideNotification()">✕</button>
+            </div>
+            <p class="notification-body" id="notif-body"></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <span>My Application v1.0.0</span>
+        <span class="footer-dot">•</span>
+        <span id="clock"></span>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
